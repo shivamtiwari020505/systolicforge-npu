@@ -1,0 +1,28 @@
+{
+  "continued_run": "array_autosave_1796975228",
+  "flow_exit_code": 0,
+  "checkpoint": "inputs\\pd\\openlane\\runs\\array\\31-checker-xor\\state_out.json",
+  "log": "array_autosave_1796975228.log",
+  "command": [
+    "/nix/store/wma706ijrqr2rz3jppqr17agr0d24zg8-python3-3.11.9-env/bin/python3.11",
+    "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/inputs/scripts/openlane_routed_repair.py",
+    "--flow",
+    "ClassicWithRoutedAntennaRepair",
+    "--pdk-root",
+    "/home/shiii/.cache/systolicforge/pdks",
+    "--pdk",
+    "sky130A",
+    "--scl",
+    "sky130_fd_sc_hd",
+    "--jobs",
+    "2",
+    "--run-tag",
+    "array_autosave_1796975228",
+    "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/inputs/pd/openlane/config.json",
+    "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/inputs/pd/openlane/closure_overrides.json",
+    "--from",
+    "Magic.DRC",
+    "--with-initial-state",
+    "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/inputs/pd/openlane/runs/array/31-checker-xor/state_out.json"
+  ]
+}

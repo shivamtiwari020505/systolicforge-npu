@@ -1,12 +1,24 @@
-# FPGA closure handoff (v5)
+# FPGA closure handoff (v6: timing-headroom rerun)
+
+**Purpose of this rerun.** The archived October 14 Basys3 run meets 100 MHz
+with only +0.036 ns setup slack. These sources add a registered C capture
+stage to the compact engine and a registered self-test compare, which target
+the worst routed paths. See
+[the closure record](docs/FPGA_CLOSURE.md#timing-headroom-pipelining-pending-vivado-rerun).
+The `basys3` flow is required: it produces the new routed slack and a matching
+bitstream. `full` is optional, because this change does not touch the general
+NPU sources.
 
 Extract this project into a fresh directory. Open Vivado Command Prompt and
 change into the extracted directory containing `Makefile` and `rtl/`.
 
 ```bat
-fpga\vivado\run_vivado.cmd full
 fpga\vivado\run_vivado.cmd basys3
+fpga\vivado\run_vivado.cmd full
 ```
+
+When it finishes, the launcher prints `Return this results archive: <path>.zip`.
+Send that ZIP back unchanged, even if the run failed.
 
 Or run both sequentially with `fpga\vivado\run_vivado.cmd all`. The second flow
 does not depend on the first. Requires Artix-7 support for `xc7a35tcpg236-1`.

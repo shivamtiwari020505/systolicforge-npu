@@ -6,6 +6,15 @@ YOSYS_DATDIR ?= /usr/share/yosys
 
 test: core array-edges validator memory-foundation memory-redesign npu dma faults axi-lite fpga-demo fpga-engine fpga-uart-demo compiler compiled-e2e soc-e2e random-diff
 
+.PHONY: pd-preflight
+pd-preflight: build
+	iverilog -g2012 -Wall -s tb_systolic_array_pd_top -o build/pd_wrapper.vvp \
+		rtl/systolic_pe.sv rtl/systolic_array.sv pd/systolic_array_pd_top.sv \
+		tb/tb_systolic_array_pd_top.sv
+	vvp build/pd_wrapper.vvp
+	$(YOSYS) -Q -q -p 'read_verilog -sv rtl/systolic_pe.sv rtl/systolic_array.sv pd/systolic_array_pd_top.sv; hierarchy -check -top systolic_array_pd_top; synth -top systolic_array_pd_top; check -assert' \
+		-l build/pd_wrapper_synth.log
+
 .PHONY: validator
 validator: build
 	iverilog -g2012 -Wall -s tb_matmul_validator -o build/validator.vvp \
@@ -101,6 +110,8 @@ fpga-uart-demo: build
 		fpga/common/systolicforge_uart_tx.sv \
 		fpga/common/systolicforge_fpga_uart_demo.sv tb/tb_fpga_uart_demo.sv
 	vvp build/fpga_uart_demo.vvp
+	iverilog -g2012 -Wall -Wno-sensitivity-entire-array 		-s tb_fpga_selfcheck_faults -o build/fpga_selfcheck_faults.vvp 		rtl/systolic_pe.sv rtl/systolic_array.sv rtl/systolicforge_matmul_validator.sv 		fpga/common/systolicforge_fpga_engine.sv 		fpga/common/systolicforge_uart_rx.sv 		fpga/common/systolicforge_uart_tx.sv 		fpga/common/systolicforge_fpga_uart_demo.sv tb/tb_fpga_selfcheck_faults.sv
+	vvp build/fpga_selfcheck_faults.vvp
 
 compiler:
 	$(PYTHON) -m unittest discover -s tests -v

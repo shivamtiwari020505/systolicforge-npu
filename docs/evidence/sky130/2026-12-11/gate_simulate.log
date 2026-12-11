@@ -1,0 +1,2 @@
+PASS: ASIC wrapper checked 24 signed/zero/boundary results and reset recovery
+inputs/tb_systolic_array_pd_top.sv:102: $finish called at 8340000 (1ps)

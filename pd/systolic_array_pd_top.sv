@@ -49,7 +49,9 @@ module systolic_array_pd_top (
         .results(array_results)
     );
 
-    always_ff @(posedge clk or negedge rst_n) begin
+    // Match the core's synchronous active-low reset contract. rst_n is a
+    // timed input in the ASIC SDC, not a blanket false path.
+    always_ff @(posedge clk) begin
         if (!rst_n) begin
             weights_q      <= '0;
             activations_q  <= '0;

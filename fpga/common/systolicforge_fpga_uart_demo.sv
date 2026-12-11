@@ -46,6 +46,7 @@ module systolicforge_fpga_uart_demo #(
         SELF_START,
         SELF_WAIT,
         SELF_CHECK,
+        SELF_FINISH,
         SELF_DONE
     } self_state_t;
 
@@ -106,6 +107,12 @@ module systolicforge_fpga_uart_demo #(
     logic self_error_q;
     logic self_pass_q;
     logic self_fail_q;
+    // Registered self-check sample: C readback is compared one cycle after
+    // it leaves the LUTRAM, so the comparator is not in the RAM-read path.
+    logic self_check_valid_q;
+    logic signed [31:0] self_check_data_q;
+    logic signed [31:0] self_check_expected_q;
+    logic self_check_mismatch;
     logic self_active;
     logic parser_idle;
 
@@ -194,6 +201,8 @@ module systolicforge_fpga_uart_demo #(
     assign rst_n = !reset_sync_q[1];
     assign execute_request = request_pending_q && !response_active_q;
     assign self_active = (self_state_q != SELF_IDLE) && (self_state_q != SELF_DONE);
+    assign self_check_mismatch = self_check_valid_q &&
+                                 (self_check_data_q != self_check_expected_q);
     assign parser_idle = (payload_expected_q == 0) && !request_pending_q &&
                          !response_active_q && tx_data_ready;
 
@@ -484,7 +493,16 @@ module systolicforge_fpga_uart_demo #(
             self_error_q <= 1'b0;
             self_pass_q <= 1'b0;
             self_fail_q <= 1'b0;
+            self_check_valid_q <= 1'b0;
+            self_check_data_q <= '0;
+            self_check_expected_q <= '0;
         end else begin
+            self_check_valid_q <= (self_state_q == SELF_CHECK);
+            self_check_data_q <= $signed(npu_dma_rdata);
+            self_check_expected_q <= self_expected_value(self_addr_q);
+            if (self_check_mismatch)
+                self_error_q <= 1'b1;
+
             case (self_state_q)
                 SELF_IDLE,
                 SELF_DONE: begin
@@ -542,22 +560,22 @@ module systolicforge_fpga_uart_demo #(
                 end
 
                 SELF_CHECK: begin
-                    if ($signed(npu_dma_rdata) != self_expected_value(self_addr_q))
-                        self_error_q <= 1'b1;
-
-                    if (self_addr_q == 63) begin
-                        if (($signed(npu_dma_rdata) != self_expected_value(self_addr_q)) ||
-                            self_error_q) begin
-                            self_pass_q <= 1'b0;
-                            self_fail_q <= 1'b1;
-                        end else begin
-                            self_pass_q <= 1'b1;
-                            self_fail_q <= 1'b0;
-                        end
-                        self_state_q <= SELF_DONE;
-                    end else begin
+                    if (self_addr_q == 63)
+                        self_state_q <= SELF_FINISH;
+                    else
                         self_addr_q <= self_addr_q + 1'b1;
+                end
+
+                // The last registered sample is compared in this state.
+                SELF_FINISH: begin
+                    if (self_check_mismatch || self_error_q) begin
+                        self_pass_q <= 1'b0;
+                        self_fail_q <= 1'b1;
+                    end else begin
+                        self_pass_q <= 1'b1;
+                        self_fail_q <= 1'b0;
                     end
+                    self_state_q <= SELF_DONE;
                 end
 
                 default: self_state_q <= SELF_IDLE;

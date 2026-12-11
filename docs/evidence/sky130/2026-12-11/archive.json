@@ -1,0 +1,15 @@
+{
+  "archive": "build\\asic_runs\\20261211_hold_repair_r4_autosave_1796977141.zip",
+  "archive_bytes": 796058531,
+  "archive_sha256": "a1281026721372a896f71eef4700fbe16200ee4c80ca48deaae1cb76f8e26af3",
+  "evidence_sha256": {
+    "final_metrics.json": "7c88dbd62fd707bfe75821d533c70baf0568a197b75fd70d89d02ef007b5bdaf",
+    "signoff_manifest.json": "68aec3a527ea5f92da9b557ada03bd7c60d5611e9583e46385c238db05af6e10",
+    "run_manifest.json": "c552288c2c92250a773eabf9b507e0846e9a1d52677e93e0c42747efa1a7084a",
+    "gate_manifest.json": "6deabfaa684cf7dd1abdc5097de5b2c08dd1f9141e2ddf15968bb44fc8afdc74",
+    "gate_simulate.log": "fea7bf14bd94ac4471f9b30265c1d66dfd0a96c382ca57e3fc78aad67df125d4",
+    "lvs.netgen.rpt": "cef295c1455aef642053fb58bfbbf21a60bf7bcf918d555c9eb61e363c0f489a",
+    "drc_violations.magic.rpt": "4adf9b3b9d1cd433e4aa03b5f75e48ad208f68a1ff66bdfe6df0611e26615b05",
+    "drc_violations.klayout.xml": "75ea1d5c3e277fb42132c9955f31e7a1641f42b578c5438aec86d22c81d4c9d4"
+  }
+}

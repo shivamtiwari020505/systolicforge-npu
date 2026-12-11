@@ -1,0 +1,196 @@
+{
+  "outcome": "ERROR",
+  "started_utc": "2026-12-11T06:34:02.524599+00:00",
+  "scope": "8x8 INT8/INT32 array plus indexed wrapper; no NPU/DMA/SRAM",
+  "clock_target_ns": 20.0,
+  "pdk": "sky130A",
+  "scl": "sky130_fd_sc_hd",
+  "power_activity": "default tool assumptions; not silicon-measured",
+  "expected_openlane_version": "2.3.10",
+  "expected_openlane_commit": "b89f7866fd3d19da470220baf89d0e7804962941",
+  "expected_open_pdks_commit": "0fe599b2afb6708d281543108caf8310912f54af",
+  "git": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "output": "a13f92cfabb6048ed82a624d4be9d8c06253f719\n"
+  },
+  "git_status": {
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "exit_code": 0,
+    "output": " M .github/workflows/verify.yml\n M AGENTS.md\n M FPGA_RERUN.md\n M Makefile\n M README.md\n M docs/FPGA.md\n M docs/FPGA_CLOSURE.md\n M docs/PHYSICAL_DESIGN.md\n M docs/PROJECT_ROADMAP.md\n M fpga/common/systolicforge_fpga_engine.sv\n M fpga/common/systolicforge_fpga_uart_demo.sv\n M pd/constraints.sdc\n M pd/openlane/config.json\n M pd/systolic_array_pd_top.sv\n M scripts/collect_openlane_metrics.py\n M scripts/run_fpga_uart_demo_sim.ps1\n?? docs/SKY130_CHECKPOINT.md\n?? docs/SystolicForge_Vivado_Synthesis_and_Closure_Guide.docx\n?? docs/evidence/sky130/\n?? pd/openlane/closure_overrides.json\n?? pd/openlane/routed_antenna_repair.tcl\n?? pd/signoff.sdc\n?? scripts/openlane_routed_repair.py\n?? scripts/run_openlane.py\n?? scripts/run_sky130_gate_sim.py\n?? tb/tb_fpga_selfcheck_faults.sv\n?? tb/tb_systolic_array_pd_top.sv\n?? tests/test_openlane_metrics.py\n?? tests/test_openlane_runner.py\n"
+  },
+  "source_sha256": {
+    "rtl/systolic_pe.sv": "4d6a67edb1438705ad06cb9669cdd0b05d42fe31bf8f832d34157e2099df3866",
+    "rtl/systolic_array.sv": "d8e2f8ec665e1a9226b95749aeed05b46e3cf937119d4de93d369c391b25dcd5",
+    "pd/systolic_array_pd_top.sv": "1257b96c20ca7ab4f9ade220506e91be3f7182fce33b8e37d39cda4a559d0010",
+    "pd/constraints.sdc": "4ad62badc6f2d4aeca782cb30a82d61cad4ead2908b968e24ad636d89c1f4d95",
+    "pd/signoff.sdc": "5e4e015776e50ac6c89e6313d36db76a41ec9ff498139f6361bc92d9ee9c1824",
+    "pd/openlane/config.json": "4749cc9d10b909bfd4cb5b44c9dfe6ee99cfbb8d1adbd1354a5edbdbd2aa24d1",
+    "scripts/run_openlane.py": "33acbcbd2a0146cd45db321ef9709ae5e7981e0af2997a1c73cf855b8763f3e7",
+    "scripts/collect_openlane_metrics.py": "38a21d74d0ea7806d63c94f03c443a801ef880530b1f8ff6dd21c1ed0e1a6668",
+    "scripts/openlane_routed_repair.py": "faa0f0897677b8707836f78240ce845dbdf5a7d9ee9e8564d2bf1aabc1dbbf31",
+    "pd/openlane/routed_antenna_repair.tcl": "af0d13df846477e656543ab174cda149587ae767da9c7fba0ea8753cb3ef9050",
+    "pd/openlane/closure_overrides.json": "85294865ad77edec46282a1f7edb709200a6ca9ef94989105102837f553dc3c5"
+  },
+  "tool_versions": {
+    "openlane": {
+      "command": [
+        "openlane",
+        "--bare-version"
+      ],
+      "exit_code": 0,
+      "output": "2.3.10",
+      "executable": "/nix/store/d3l73n8jwq4qb7snw9rbj5f9mh64fyml-devshell-dir/bin/openlane"
+    },
+    "openroad": {
+      "command": [
+        "openroad",
+        "-version"
+      ],
+      "exit_code": 0,
+      "output": "edf00dff99f6c40d67a30c0e22a8191c5d2ed9d6 \n",
+      "executable": "/nix/store/d3l73n8jwq4qb7snw9rbj5f9mh64fyml-devshell-dir/bin/openroad"
+    },
+    "sta": {
+      "command": [
+        "sta",
+        "-version"
+      ],
+      "exit_code": 0,
+      "output": "2.6.0\n",
+      "executable": "/nix/store/d3l73n8jwq4qb7snw9rbj5f9mh64fyml-devshell-dir/bin/sta"
+    },
+    "verilator": {
+      "command": [
+        "verilator",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "Verilator 5.018 2023-10-30 rev UNKNOWN.REV\n",
+      "executable": "/nix/store/d3l73n8jwq4qb7snw9rbj5f9mh64fyml-devshell-dir/bin/verilator"
+    },
+    "yosys": {
+      "command": [
+        "yosys",
+        "-V"
+      ],
+      "exit_code": 0,
+      "output": "Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)\n",
+      "executable": "/nix/store/d3l73n8jwq4qb7snw9rbj5f9mh64fyml-devshell-dir/bin/yosys"
+    },
+    "klayout": {
+      "command": [
+        "klayout",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "KLayout 0.29.4\n",
+      "executable": "/nix/store/d3l73n8jwq4qb7snw9rbj5f9mh64fyml-devshell-dir/bin/klayout"
+    },
+    "magic": {
+      "command": [
+        "magic",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "8.3.489\n",
+      "executable": "/nix/store/d3l73n8jwq4qb7snw9rbj5f9mh64fyml-devshell-dir/bin/magic"
+    },
+    "netgen": {
+      "command": [
+        "netgen",
+        "-batch",
+        "exit"
+      ],
+      "exit_code": 0,
+      "output": "Netgen 1.5.278 compiled on Sun Sep 29 13:29:03 UTC 2024\nWarning: netgen command 'format' use fully-qualified name '::netgen::format'\nWarning: netgen command 'global' use fully-qualified name '::netgen::global'\n",
+      "executable": "/nix/store/d3l73n8jwq4qb7snw9rbj5f9mh64fyml-devshell-dir/bin/netgen"
+    }
+  },
+  "toolchain_git": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "output": "b89f7866fd3d19da470220baf89d0e7804962941\n"
+  },
+  "continuation": {
+    "parent_directory": "/mnt/c/systolicforge-npu/build/asic_runs/20261208_sdcfix",
+    "parent_archive_sha256": "7cb92a6a28b795e904a640cb169bb6e1cd19560d6b9799a0eb1608ca999e1b3f",
+    "parent_archive": "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/parent_evidence.zip",
+    "last_completed_stage": 33,
+    "checkpoint_state": "inputs/pd/openlane/runs/array/33-openroad-detailedplacement/state_out.json",
+    "from_step": "OpenROAD.CTS",
+    "initial_state": "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/initial_state.json",
+    "custom_flow": false,
+    "inherited_closure_overrides": null,
+    "original_state_sha256": "0e9b78fa4d1e57ce92e432239dc33248906eecaf38b4e547e21831cffb7de18a",
+    "converted_metrics": {},
+    "checkpoint_artifact_sha256": {
+      "inputs/pd/openlane/runs/array/33-openroad-detailedplacement/systolic_array_pd_top.nl.v": "54f19ea7378710bbd0371bfeb1cf4a89641e0912549a12b27f5a46a136eee2a8",
+      "inputs/pd/openlane/runs/array/33-openroad-detailedplacement/systolic_array_pd_top.pnl.v": "330b36346a6ea5629bd749387245eb3eb0fcba1896af5327735627b3901eea04",
+      "inputs/pd/openlane/runs/array/33-openroad-detailedplacement/systolic_array_pd_top.def": "e88a0ff90fc91af999c5ea823955b79627730ebb6641d366841e587cb4be4959",
+      "inputs/pd/openlane/runs/array/33-openroad-detailedplacement/systolic_array_pd_top.odb": "15e380cd56aad29f0f6cfd50e524c1e12f297c943322f9e9caaf2058cb986504",
+      "inputs/pd/openlane/runs/array/33-openroad-detailedplacement/systolic_array_pd_top.sdc": "51df7366bea679df2c0b8da6e6dfcea4d82cc3e9944790ae56b2c548aaf1c680",
+      "inputs/pd/openlane/runs/array/12-openroad-staprepnr/nom_tt_025C_1v80/systolic_array_pd_top__nom_tt_025C_1v80.sdf": "be14050a0e40b21eab289ea806aa7c54af934d0eb93f392b00827c413561e336",
+      "inputs/pd/openlane/runs/array/12-openroad-staprepnr/nom_ss_100C_1v60/systolic_array_pd_top__nom_ss_100C_1v60.sdf": "33e2c938fd228f6cb22b72e9bb71814a89147ef7db4b2ba972f27ce1e48e6094",
+      "inputs/pd/openlane/runs/array/12-openroad-staprepnr/nom_ff_n40C_1v95/systolic_array_pd_top__nom_ff_n40C_1v95.sdf": "bb3c0cecc79f0832dd2be306798dbe53f0366c2a937a4ed8ed9956d6e1877ea3",
+      "inputs/pd/openlane/runs/array/05-yosys-jsonheader/systolic_array_pd_top.h.json": "97e8f8e7201ef4b3fe749d85ac1037435bcf691c8c200fb4a63d94d68334c319",
+      "inputs/pd/openlane/runs/array/28-odb-writeverilogheader/systolic_array_pd_top.vh": "1f5b0be6185798d5d3c77be723355a808129842f549e834e3463634fc2be7080"
+    }
+  },
+  "closure_overrides": {
+    "PL_RESIZER_HOLD_SLACK_MARGIN": 0.2,
+    "RUN_POST_GRT_DESIGN_REPAIR": true,
+    "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 360,
+    "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 55,
+    "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 50,
+    "RUN_POST_GRT_RESIZER_TIMING": true,
+    "GRT_RESIZER_SETUP_SLACK_MARGIN": 1.0,
+    "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.4,
+    "GRT_ANTENNA_ITERS": 6,
+    "GRT_ANTENNA_MARGIN": 30,
+    "TIMING_VIOLATION_CORNERS": [
+      "*"
+    ],
+    "MAX_SLEW_VIOLATION_CORNERS": [
+      "*"
+    ],
+    "MAX_CAP_VIOLATION_CORNERS": [
+      "*"
+    ]
+  },
+  "command": [
+    "/nix/store/wma706ijrqr2rz3jppqr17agr0d24zg8-python3-3.11.9-env/bin/python3.11",
+    "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/inputs/scripts/openlane_routed_repair.py",
+    "--flow",
+    "ClassicWithRoutedAntennaRepair",
+    "--pdk-root",
+    "/home/shiii/.cache/systolicforge/pdks",
+    "--pdk",
+    "sky130A",
+    "--scl",
+    "sky130_fd_sc_hd",
+    "--jobs",
+    "2",
+    "--run-tag",
+    "array",
+    "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/inputs/pd/openlane/config.json",
+    "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/inputs/pd/openlane/closure_overrides.json",
+    "--from",
+    "OpenROAD.CTS",
+    "--with-initial-state",
+    "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/initial_state.json"
+  ],
+  "run_root": "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/inputs/pd/openlane/runs/array"
+}

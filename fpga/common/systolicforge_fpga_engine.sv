@@ -134,6 +134,14 @@ module systolicforge_fpga_engine #(
     logic signed [ACC_W-1:0] capture_result;
     logic capture_is_last;
 
+    // Registered capture stage. The C read-modify-write runs one cycle after
+    // the array output, keeping the PE-valid priority scan out of the LUTRAM
+    // address and accumulate/write-data paths.
+    logic capture_valid_q;
+    logic [ADDR_W-1:0] capture_address_q;
+    logic signed [ACC_W-1:0] capture_result_q;
+    logic capture_is_last_q;
+
     logic c_write_enable;
     logic [ADDR_W-1:0] c_write_addr;
     logic signed [ACC_W-1:0] c_write_data;
@@ -172,8 +180,8 @@ module systolicforge_fpga_engine #(
             a_read_addr = a_internal_address[ADDR_W-1:0];
         if (state_q == ST_PREFETCH_WEIGHTS)
             b_read_addr = b_internal_address[ADDR_W-1:0];
-        if (capture_valid)
-            c_read_addr = capture_address;
+        if (capture_valid_q)
+            c_read_addr = capture_address_q;
     end
 
     assign a_read_data = a_scratchpad[a_read_addr];
@@ -204,13 +212,13 @@ module systolicforge_fpga_engine #(
             c_write_enable = 1'b1;
             c_write_addr = dma_addr;
             c_write_data = dma_wdata;
-        end else if (rst_n && capture_valid) begin
+        end else if (rst_n && capture_valid_q) begin
             c_write_enable = 1'b1;
-            c_write_addr = capture_address;
+            c_write_addr = capture_address_q;
             if (accumulate_q)
-                c_write_data = c_read_data + capture_result;
+                c_write_data = c_read_data + capture_result_q;
             else
-                c_write_data = capture_result;
+                c_write_data = capture_result_q;
         end
     end
 
@@ -320,6 +328,10 @@ module systolicforge_fpga_engine #(
             issue_row_q <= '0;
             weight_index_q <= '0;
             activation_index_q <= '0;
+            capture_valid_q <= 1'b0;
+            capture_address_q <= '0;
+            capture_result_q <= '0;
+            capture_is_last_q <= 1'b0;
             busy <= 1'b0;
             done <= 1'b0;
             fault <= 1'b0;
@@ -332,6 +344,11 @@ module systolicforge_fpga_engine #(
                 end
         end else begin
             done <= 1'b0;
+
+            capture_valid_q <= capture_valid;
+            capture_address_q <= capture_address;
+            capture_result_q <= capture_result;
+            capture_is_last_q <= capture_is_last;
 
             if (capture_valid) begin
                 capture_row_q[capture_column] <=
@@ -452,7 +469,8 @@ module systolicforge_fpga_engine #(
                 end
 
                 ST_DRAIN: begin
-                    if (capture_valid && capture_is_last) begin
+                    // Retire only once the final registered C write commits.
+                    if (capture_valid_q && capture_is_last_q) begin
                         pc_q <= pc_q + 1'b1;
                         state_q <= ST_FETCH;
                     end

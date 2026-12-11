@@ -57,6 +57,12 @@ Follow [BOARD_VALIDATION.md](BOARD_VALIDATION.md) to reuse the archived bitstrea
 and capture the remaining physical-board evidence; a new Vivado run is not
 required for that procedure.
 
+The current sources add two pipeline registers aimed at that narrow margin
+(see [FPGA_CLOSURE.md](FPGA_CLOSURE.md#timing-headroom-pipelining-pending-vivado-rerun)).
+The archived +0.036 ns result and bitstream describe the earlier sources, not
+these registers. The new headroom is unmeasured until a fresh Vivado run is
+archived.
+
 The Basys3 USB-UART bridge is connected at 115200 8N1. The binary protocol can
 write 128-bit instructions, write or read A/B/C words, start compute, and read
 status/fault information. The supplied host program compiles and checks a JSON

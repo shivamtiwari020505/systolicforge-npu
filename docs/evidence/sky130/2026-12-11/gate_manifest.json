@@ -1,0 +1,67 @@
+{
+  "outcome": "PASS",
+  "scope": "zero-delay mapped-netlist functional regression; no SDF",
+  "run_root": "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/inputs/pd/openlane/runs/array",
+  "netlist": "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/inputs/pd/openlane/runs/array/21-openroad-fillinsertion/systolic_array_pd_top.nl.v",
+  "pdk_directory": "/home/shiii/.cache/systolicforge/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog",
+  "inputs": {
+    "systolic_array_pd_top.nl.v": {
+      "source": "/mnt/c/systolicforge-npu/build/asic_runs/20261211_hold_repair_r4/inputs/pd/openlane/runs/array/21-openroad-fillinsertion/systolic_array_pd_top.nl.v",
+      "sha256": "b0a5d37c2edf6df03b4859bedfdee9c1da857123f80481440c3987e4bd086fc0"
+    },
+    "tb_systolic_array_pd_top.sv": {
+      "source": "/mnt/c/systolicforge-npu/tb/tb_systolic_array_pd_top.sv",
+      "sha256": "03106ecf3d5850e5cb2736248f34bf63cb8031a4e9f8ca70ba56ecdd26dbd8f8"
+    },
+    "primitives.v": {
+      "source": "/home/shiii/.cache/systolicforge/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v",
+      "sha256": "7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce"
+    },
+    "sky130_fd_sc_hd.v": {
+      "source": "/home/shiii/.cache/systolicforge/pdks/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v",
+      "sha256": "fbf3b406a2ee7b47e4d28ab3f2ebf80e2a755a316fe8fb1f4b1873f71b563f3b"
+    },
+    "run_sky130_gate_sim.py": {
+      "source": "/mnt/c/systolicforge-npu/scripts/run_sky130_gate_sim.py",
+      "sha256": "8e8399d5e12e2f310332acfd51ab6eac2dc23e4eb820f4dbfc7b1fd88d3fbc6a"
+    }
+  },
+  "commands": [
+    {
+      "stage": "tool_version",
+      "argv": [
+        "iverilog",
+        "-V"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "compile",
+      "argv": [
+        "iverilog",
+        "-g2012",
+        "-DFUNCTIONAL",
+        "-DUNIT_DELAY=",
+        "-s",
+        "tb_systolic_array_pd_top",
+        "-o",
+        "gate.vvp",
+        "inputs/primitives.v",
+        "inputs/sky130_fd_sc_hd.v",
+        "inputs/systolic_array_pd_top.nl.v",
+        "inputs/tb_systolic_array_pd_top.sv"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "simulate",
+      "argv": [
+        "vvp",
+        "gate.vvp"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "iverilog_executable": "/nix/store/d3l73n8jwq4qb7snw9rbj5f9mh64fyml-devshell-dir/bin/iverilog",
+  "vvp_executable": "/nix/store/d3l73n8jwq4qb7snw9rbj5f9mh64fyml-devshell-dir/bin/vvp"
+}

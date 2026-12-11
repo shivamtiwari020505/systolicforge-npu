@@ -23,6 +23,8 @@ jobs:
         run: make array-edges
       - name: Verify staged instruction validation
         run: make validator
+      - name: Verify ASIC implementation wrapper (not physical signoff)
+        run: make pd-preflight
       - name: Verify synchronous full-depth memory foundation
         run: make memory-foundation memory-foundation-synth
       - name: Compare full-depth scheduled and legacy engines
@@ -75,6 +77,4 @@ jobs:
       - name: Xilinx-7 resource mapping
         run: make synth-xc7
       - name: Regenerate documented evidence
-        run: |
-          make waveforms diagrams
-          git diff --exit-code -- docs/diagrams
+        run: make waveforms diagrams

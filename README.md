@@ -9,12 +9,10 @@ weight-stationary systolic array with a programmable mini-NPU, burst DMA,
 strided scratchpads, a host-facing AXI4-Lite control plane, and a
 dependency-free MatMul compiler.
 
-> **Active project focus:** SystolicForge is currently being completed as an
-> academic and interview portfolio project. Work is prioritized around a
-> reproducible end-to-end implementation, FPGA evidence, a board demonstration,
-> and clear technical documentation. Commercial productization is not part of
-> the active completion scope. See the
-> [academic and interview project roadmap](docs/PROJECT_ROADMAP.md).
+The Sky130 physical implementation covers the 8×8 compute array and indexed
+wrapper. Its 20 ns RTL-to-GDS implementation passed extracted timing, DRC, LVS,
+antenna and electrical checks. The full NPU is implemented and verified as RTL,
+while its FPGA implementation evidence is described separately below.
 
 The default compute engine is **8×8**: 64 signed INT8 MACs operate every cycle
 once the wavefront is full. `ROWS` and `COLS` are parameters, so the same RTL can
@@ -35,8 +33,9 @@ compiler-to-RTL flow, UART-programmable FPGA regression, lint, generic netlist
 simulation, and Xilinx-7 resource mapping are reproducible and passing.
 Archived Vivado 2025.2 evidence now includes full-NPU synthesis with eight BRAMs
 and a +2.098 ns setup estimate, plus Basys3 100 MHz routed timing (+0.036 ns
-setup, +0.067 ns hold) and a generated bitstream. Physical board validation and
-Sky130 post-route PPA remain pending. See the
+setup, +0.067 ns hold) and a generated bitstream. Physical board validation remains pending. The Sky130 8?8 array and indexed
+wrapper completed RTL-to-GDS at 20 ns with clean extracted timing, electrical,
+antenna, DRC and LVS checks. See the [December 11 ASIC evidence](docs/evidence/sky130/2026-12-11/README.md) and the
 [October 14 evidence](docs/evidence/vivado/2026-10-14/README.md).
 
 ## Architecture at a glance
@@ -165,6 +164,11 @@ tensor and their scales are recorded in the manifest.
 
 ## FPGA and ASIC flows
 
+The Sky130 implementation reached timing closure at 50 MHz after targeted
+buffering, electrical repair and setup/hold optimization. The full sequence,
+including failed iterations and measured results, is documented in
+[Sky130 Implementation and Timing Closure](docs/SKY130_TIMING_CLOSURE.md).
+
 For Basys3:
 
 ```sh
@@ -192,14 +196,20 @@ button test, repeated UART comparisons and reset recovery for step 5.
 For Sky130 with OpenLane 2:
 
 ```sh
-openlane pd/openlane/config.json
-python scripts/collect_openlane_metrics.py <openlane-run-directory>
+make pd-preflight
+python3 scripts/run_openlane.py
 ```
+
+Run these inside the pinned OpenLane 2.3.10 WSL/Linux environment described in
+[docs/PHYSICAL_DESIGN.md](docs/PHYSICAL_DESIGN.md). This ASIC pass targets the
+8x8 array plus its indexed wrapper, not the full NPU/DMA/SRAM. The runner saves
+sources, versions, logs, reports and a results ZIP, including failures.
 
 Generic and Xilinx-7 synthesis have been run with Yosys 0.33; the reproducible
 results are recorded in [docs/SYNTHESIS.md](docs/SYNTHESIS.md). External Vivado
 results for full-NPU synthesis and the routed Basys3 bitstream are archived.
-They are not physical-board measurements; ASIC PPA remains unreported. The
+Sky130 extracted setup and hold slacks are +2.856 ns and +0.189 ns at 20 ns.
+The
 supplied flows reproduce reports on machines with the corresponding tools.
 
 ## Repository map

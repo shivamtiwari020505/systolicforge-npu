@@ -112,3 +112,45 @@ Implementation evidence is complete. Program the board and archive the button
 self-test, UART PING plus full example result check, and photo/video before
 marking roadmap step 5 complete. No board operation or measured power claim
 is made yet.
+
+## Timing-headroom pipelining (pending Vivado rerun)
+
+The archived routed run has 0.036 ns setup slack. Every reported top-20 path
+starts at a PE `output_valid` replica and crosses five LUT levels through the
+capture priority scan and C address mux into the C LUTRAM read address. From
+there it either (a) reaches the C write-data input through the accumulate adder
+or (b) reaches `self_pass_q`/`self_fail_q`/`self_error_q` through the DMA read
+mux and the 32-bit self-test compare. Routing is about 82% of the 10.35 ns
+worst path.
+
+Two registers cut these paths without changing the ISA, host protocol or
+results:
+
+- **Registered capture stage (engine).** The selected column's valid, C
+  address, result and last flag are registered. The C read-modify-write runs
+  one cycle later from those registers. Per-column row/address counters still
+  advance in the capture cycle. DRAIN retires only after the final registered
+  write commits, so the next fetch or HALT cannot see a pending write.
+  Back-to-back writes to one address remain ordered because each RMW reads
+  and writes in its own cycle. Cost: one cycle per MATMUL.
+- **Registered self-test compare (Basys3 top).** C readback data and the
+  expected value are registered, then compared one cycle later. A new
+  `SELF_FINISH` state checks the last sample. Cost: one cycle per self-test.
+
+Local results (simulation and Yosys only, not Vivado timing):
+
+- The full `make test` suite passes, including the compiler-generated
+  compact-engine example (split K/N tiles with accumulation, 60 outputs),
+  the UART regression and the randomized SoC differential suite.
+- New `tb_fpga_selfcheck_faults` corrupts C words 0, 37, 62 and 63 after
+  execution. Each must give FAIL, and clean reruns must give PASS again.
+- Verilator lint of `systolicforge_fpga_uart_demo` is clean.
+- Yosys 0.33 `synth-xc7` still maps C to LUTRAM (22 RAM32M, 34 RAM64M,
+  unchanged). LUTs fall from 2144 to 1803, MUXF7 from 480 to 270, flip-flops
+  rise from 2189 to 2263 and DSPs fall from 69 to 68. These are pre-place
+  estimates.
+
+This is expected to increase routed setup slack, but the new slack is
+**not measured**. Rerun [FPGA_RERUN.md](../FPGA_RERUN.md) and archive the
+reports before quoting it. The archived bitstream still matches the earlier
+sources. Board validation with it validates that design, not these registers.

@@ -1,0 +1,107 @@
+{
+  "qualification": "FINAL SNAPSHOT: DRC/LVS/XOR pass; hold/electrical/antenna failures prevent closure",
+  "stage": "C:\\systolicforge-npu\\build\\asic_runs\\20261209_signoff_resume\\inputs\\pd\\openlane\\runs\\array\\10-openroad-stapostpnr",
+  "state_sha256": "5704ee8065c5e0e2912b70b9e5c963937ec15980b7e6ecfaa4b1a71bfcf49a7c",
+  "power_assumptions": "Vectorless default activity; not workload or silicon power",
+  "corners": [
+    {
+      "corner": "max_ff_n40C_1v95",
+      "timing__setup__ws": 12.940517468305075,
+      "timing__hold__ws": -0.06314271506602663,
+      "timing__setup_vio__count": 0,
+      "timing__hold_vio__count": 53,
+      "design__max_slew_violation__count": 388,
+      "design__max_cap_violation__count": 0,
+      "timing__unannotated_net_filtered__count": 0,
+      "vectorless_power_W": 0.02069875
+    },
+    {
+      "corner": "max_ss_100C_1v60",
+      "timing__setup__ws": 5.625015279444809,
+      "timing__hold__ws": 0.4376956698747302,
+      "timing__setup_vio__count": 0,
+      "timing__hold_vio__count": 0,
+      "design__max_slew_violation__count": 1833,
+      "design__max_cap_violation__count": 10,
+      "timing__unannotated_net_filtered__count": 0,
+      "vectorless_power_W": 0.01424071
+    },
+    {
+      "corner": "max_tt_025C_1v80",
+      "timing__setup__ws": 11.73738650606032,
+      "timing__hold__ws": 0.042320037561066434,
+      "timing__setup_vio__count": 0,
+      "timing__hold_vio__count": 0,
+      "design__max_slew_violation__count": 649,
+      "design__max_cap_violation__count": 0,
+      "timing__unannotated_net_filtered__count": 0,
+      "vectorless_power_W": 0.01775371
+    },
+    {
+      "corner": "min_ff_n40C_1v95",
+      "timing__setup__ws": 14.067652330097292,
+      "timing__hold__ws": 0.034028780756370544,
+      "timing__setup_vio__count": 0,
+      "timing__hold_vio__count": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "timing__unannotated_net_filtered__count": 0,
+      "vectorless_power_W": 0.02023574
+    },
+    {
+      "corner": "min_ss_100C_1v60",
+      "timing__setup__ws": 5.829552117145408,
+      "timing__hold__ws": 0.5575002839395465,
+      "timing__setup_vio__count": 0,
+      "timing__hold_vio__count": 0,
+      "design__max_slew_violation__count": 116,
+      "design__max_cap_violation__count": 3,
+      "timing__unannotated_net_filtered__count": 0,
+      "vectorless_power_W": 0.01393978
+    },
+    {
+      "corner": "min_tt_025C_1v80",
+      "timing__setup__ws": 12.691308807543832,
+      "timing__hold__ws": 0.13245172000751843,
+      "timing__setup_vio__count": 0,
+      "timing__hold_vio__count": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "timing__unannotated_net_filtered__count": 0,
+      "vectorless_power_W": 0.01737079
+    },
+    {
+      "corner": "nom_ff_n40C_1v95",
+      "timing__setup__ws": 13.860528228586933,
+      "timing__hold__ws": -0.012263634899151223,
+      "timing__setup_vio__count": 0,
+      "timing__hold_vio__count": 20,
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "timing__unannotated_net_filtered__count": 0,
+      "vectorless_power_W": 0.02046529
+    },
+    {
+      "corner": "nom_ss_100C_1v60",
+      "timing__setup__ws": 5.734922032920556,
+      "timing__hold__ws": 0.502018218982394,
+      "timing__setup_vio__count": 0,
+      "timing__hold_vio__count": 0,
+      "design__max_slew_violation__count": 500,
+      "design__max_cap_violation__count": 7,
+      "timing__unannotated_net_filtered__count": 0,
+      "vectorless_power_W": 0.0140902
+    },
+    {
+      "corner": "nom_tt_025C_1v80",
+      "timing__setup__ws": 12.539596382848874,
+      "timing__hold__ws": 0.09505130285230735,
+      "timing__setup_vio__count": 0,
+      "timing__hold_vio__count": 0,
+      "design__max_slew_violation__count": 39,
+      "design__max_cap_violation__count": 0,
+      "timing__unannotated_net_filtered__count": 0,
+      "vectorless_power_W": 0.01756182
+    }
+  ]
+}
